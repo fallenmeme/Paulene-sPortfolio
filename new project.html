@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paulene's Portfolio</title>
+    <style>
+        body {
+            background-color: beige;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            text-align: center;
+        }
+
+        .page {
+            display: none;
+            padding-top: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* Portfolio layout */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            padding: 20px;
+        }
+
+        .profile-img {
+            width: 350px;
+            height: 350px;
+            border-radius: 10px;
+        }
+
+        .text-box {
+            margin-left: 30px;
+            max-width: 350px;
+            text-align: left;
+        }
+
+        a { color: blue; }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="loginPage" class="page">
+    <div class="box">
+        <h2>LOGIN</h2>
+        <input type="text" id="loginUser" placeholder="Username"><br>
+        <input type="password" id="loginPass" placeholder="Password"><br>
+        <button onclick="login()">Login</button>
+
+        <p>Don't have an account?  
+        <a href="#" onclick="showPage('registerPage')">Register</a></p>
+    </div>
+</div>
+
+<!-- ================= REGISTER PAGE ================= -->
+<div id="registerPage" class="page">
+    <div class="box">
+        <h2>REGISTER</h2>
+        <input type="text" id="newUser" placeholder="Create Username"><br>
+        <input type="password" id="newPass" placeholder="Create Password"><br>
+        <button onclick="register()">Register</button>
+
+        <p>Already have an account?  
+        <a href="#" onclick="showPage('loginPage')">Login</a></p>
+    </div>
+</div>
+
+<!-- ================= PORTFOLIO PAGE ================= -->
+<div id="portfolioPage" class="page">
+
+    <div class="container">
+
+        <img class="profile-img" 
+             src="https://scontent.fcgy3-2.fna.fbcdn.net/v/t39.30808-6/585644318_773271942412407_8219600060096075088_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeFrz6qpGtwLOqJWZ3i58OLlyZt0aARUG_TJm3RoBFQb9AKsNRFj91rz5xdTXbDS3uPGCH94GUIipPsKKIstLkBu&_nc_ohc=OmfCUGSKgUgQ7kNvwG-czYE&_nc_oc=AdkqM5UD1gNfztYqmFITbpQXsP8bVAwz60FgY42bm5BYl3yw0UWIDuD7gigkYLRZRK0&_nc_zt=23&_nc_ht=scontent.fcgy3-2.fna&_nc_gid=xWpL5O9BOlGF8nVxAn99Iw&oh=00_AfiVumvsIa4q3qfr6lvDtNyDc6kZgIKDy7ZY5i_HdPbLRA&oe=6921009A"
+             alt="Paulene Heart">
+
+        <div class="text-box">
+            <h2>GET TO KNOW ME!</h2>
+            <p><strong>Name:</strong> Paulene Heart Z. Jumao-as</p>
+            <p><strong>Address:</strong> P-4 Brgy. Marcos Magallanes Agusan del Norte</p>
+            <p><strong>Birthdate:</strong> January 29, 2007</p>
+            <p><strong>Age:</strong> 18 years old</p>
+            <p><strong>Course:</strong> Bachelor of Science in Information Technology</p>
+            <p><strong>Year Level:</strong> 1st Year</p>
+            <p><strong>Hobbies:</strong> Reading comics, listening to music</p>
+
+            <h3>MY SOCIAL MEDIA ACCOUNTS:</h3>
+            <p><a href="https://www.facebook.com/paulene.heart.jumao.as">My Facebook</a></p>
+            <p><a href="mailto:paulene.heart.jumao.as@gmail.com">My Email</a></p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// Show selected page only
+function showPage(pageId) {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("registerPage").style.display = "none";
+    document.getElementById("portfolioPage").style.display = "none";
+
+    document.getElementById(pageId).style.display = "block";
+}
+
+// Register user
+function register() {
+    let user = document.getElementById("newUser").value;
+    let pass = document.getElementById("newPass").value;
+
+    if (user === "" || pass === "") {
+        alert("Please fill out all fields.");
+        return;
+    }
+
+    localStorage.setItem("username", user);
+    localStorage.setItem("password", pass);
+
+    alert("Registration successful!");
+    showPage("loginPage");
+}
+
+// Login user
+function login() {
+    let savedUser = localStorage.getItem("username");
+    let savedPass = localStorage.getItem("password");
+
+    let user = document.getElementById("loginUser").value;
+    let pass = document.getElementById("loginPass").value;
+
+    if (user === savedUser && pass === savedPass) {
+        alert("Login successful!");
+        showPage("portfolioPage");
+    } else {
+        alert("Incorrect username or password!");
+}
+}
+
+// Show login page on start
+showPage("loginPage");
+
+</script>
+
+</body>
+</html>
